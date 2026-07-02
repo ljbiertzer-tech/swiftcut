@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SwiftCut Lawn Care</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family:Inter, sans-serif;
+  background:#f6f8fc;
+  color:#0f172a;
+}
+
+/* HERO */
+.hero {
+  text-align:center;
+  padding:60px 20px 20px;
+}
+
+.hero h1 {
+  font-size:48px;
+  font-weight:800;
+}
+
+.hero span {
+  color:#16a34a;
+}
+
+.hero p {
+  max-width:600px;
+  margin:auto;
+  color:#64748b;
+  font-size:18px;
+}
+
+/* CARD */
+.card {
+  background:white;
+  max-width:700px;
+  margin:30px auto;
+  padding:20px;
+  border-radius:16px;
+  border:1px solid #e5e7eb;
+}
+
+/* BADGE */
+.badge {
+  display:inline-block;
+  background:#dcfce7;
+  color:#166534;
+  padding:6px 12px;
+  border-radius:999px;
+  font-weight:800;
+  font-size:12px;
+  margin-bottom:10px;
+}
+
+/* SELECT */
+select {
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border-radius:10px;
+  border:1px solid #e5e7eb;
+}
+
+/* PRICE */
+.price {
+  font-size:26px;
+  font-weight:900;
+  color:#16a34a;
+  margin-top:15px;
+}
+
+.note {
+  font-size:13px;
+  color:#94a3b8;
+  margin-top:8px;
+}
+
+/* REVIEWS */
+.review {
+  padding:12px;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  margin-top:10px;
+}
+
+.review p {
+  color:#64748b;
+  margin:6px 0 0;
+}
+
+/* CONTACT */
+.contact {
+  text-align:center;
+  padding:30px 20px 60px;
+}
+
+.btn {
+  display:block;
+  max-width:320px;
+  margin:12px auto;
+  padding:16px;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:900;
+}
+
+.call {
+  background:#22c55e;
+  color:black;
+}
+
+.text {
+  background:#0f172a;
+  color:white;
+}
+
+/* FOOTER */
+footer {
+  text-align:center;
+  padding:30px;
+  color:#94a3b8;
+  font-size:13px;
+  border-top:1px solid #e5e7eb;
+  background:white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header style="
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 28px;
+  background:white;
+  border-bottom:1px solid #e5e7eb;
+">
+
+  <div style="display:flex; align-items:center; gap:14px;">
+
+    <!-- LOGO ICON (mower) -->
+    <svg viewBox="0 0 500 200" width="110">
+
+      <!-- SPEED STRIPES -->
+      <line x1="10" y1="85" x2="70" y2="85" stroke="#bbf7d0" stroke-width="5" stroke-linecap="round"/>
+      <line x1="5" y1="105" x2="80" y2="105" stroke="#22c55e" stroke-width="8" stroke-linecap="round"/>
+      <line x1="15" y1="125" x2="65" y2="125" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- MOWER -->
+      <rect x="90" y="70" width="140" height="55" rx="12" fill="#22c55e"/>
+
+      <!-- ENGINE -->
+      <rect x="130" y="50" width="55" height="28" rx="6" fill="#16a34a"/>
+
+      <!-- HANDLE -->
+      <path d="M150 50 L110 15" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+
+      <!-- WHEELS -->
+      <circle cx="120" cy="140" r="18" fill="#0f172a" stroke="#22c55e" stroke-width="4"/>
+      <circle cx="200" cy="140" r="20" fill="#0f172a" stroke="#22c55e" stroke-width="4"/>
+
+    </svg>
+
+    <!-- WORDMARK -->
+    <div style="line-height:1;">
+      <div style="font-size:28px;font-weight:900;font-family:Arial Black;">
+        Swift<span style="color:#16a34a;">Cut</span>
+      </div>
+      <div style="font-size:12px;color:#64748b;">
+        Lawn Care
+      </div>
+    </div>
+
+  </div>
+
+  <a href="tel:2623436871" style="
+    background:#22c55e;
+    padding:10px 14px;
+    border-radius:10px;
+    font-weight:800;
+    color:black;
+    text-decoration:none;">
+    Call Now
+  </a>
+
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Fast Cuts. <span>Clean Finish.</span></h1>
+  <p>Reliable local lawn care. Mowing and cleanup services done right the first time.</p>
+</div>
+
+<!-- PRICE ESTIMATOR -->
+<div class="card">
+
+  <div class="badge">ESTIMATE ONLY — NOT A FINAL QUOTE</div>
+
+  <label>Yard Size</label>
+  <select id="size" onchange="calc()">
+    <option value="small">Small</option>
+    <option value="medium">Medium</option>
+    <option value="large">Large</option>
+  </select>
+
+  <label style="margin-top:10px;">Service</label>
+  <select id="service" onchange="calc()">
+    <option value="mow">Mowing Only</option>
+    <option value="premium">Mowing + Cleanup</option>
+  </select>
+
+  <div class="price">
+    $<span id="low">20</span> – $<span id="high">30</span>
+  </div>
+
+  <div class="note">
+    Pricing varies based on yard condition and grass height.
+  </div>
+
+</div>
+
+<!-- REVIEWS -->
+<div class="card">
+
+  <div class="badge">CUSTOMER REVIEWS</div>
+
+  <div class="review">
+    <strong>⭐️⭐️⭐️⭐️⭐️ — Jake M.</strong>
+    <p>“Super fast and the lawn looked perfect every time.”</p>
+  </div>
+
+  <div class="review">
+    <strong>⭐️⭐️⭐️⭐️⭐️ — Sarah L.</strong>
+    <p>“Texted and got service same day. Very reliable.”</p>
+  </div>
+
+  <div class="review">
+    <strong>⭐️⭐️⭐️⭐️⭐️ — Mike R.</strong>
+    <p>“Clean cuts and easy scheduling. Highly recommend SwiftCut.”</p>
+  </div>
+
+  <!-- OPTIONAL REVIEW BUTTON -->
+  <div style="margin-top:15px; padding:12px; border:1px dashed #cbd5e1; border-radius:12px; text-align:center;">
+    <p style="margin:0; font-weight:700;">Want to leave a review?</p>
+    <p style="margin:6px 0; color:#64748b; font-size:14px;">
+      Text us your feedback and we may feature it here.
+    </p>
+
+    <a href="sms:2623436871?&body=Hi SwiftCut, I would like to leave a review:"
+       style="
+        display:inline-block;
+        margin-top:10px;
+        padding:12px 16px;
+        background:#0f172a;
+        color:white;
+        font-weight:800;
+        border-radius:10px;
+        text-decoration:none;">
+      💬 Leave a Review via Text
+    </a>
+  </div>
+
+</div>
+
+<!-- CONTACT -->
+<section class="contact">
+
+  <a class="btn call" href="tel:2623436871">
+    📞 Call 262-343-6871
+  </a>
+
+  <a class="btn text" href="sms:2623436871">
+    💬 Text to Schedule Service
+  </a>
+
+</section>
+
+<footer>
+  © 2026 SwiftCut Lawn Care — Local. Fast. Reliable.
+</footer>
+
+<script>
+function calc(){
+  let size = document.getElementById("size").value;
+  let service = document.getElementById("service").value;
+
+  let low=0, high=0;
+
+  if(service=="mow"){
+    if(size=="small"){low=20;high=30;}
+    if(size=="medium"){low=30;high=40;}
+    if(size=="large"){low=40;high=50;}
+  }
+
+  if(service=="premium"){
+    if(size=="small"){low=50;high=60;}
+    if(size=="medium"){low=60;high=70;}
+    if(size=="large"){low=70;high=80;}
+  }
+
+  document.getElementById("low").innerText=low;
+  document.getElementById("high").innerText=high;
+}
+calc();
+</script>
+
+</body>
+</html>
